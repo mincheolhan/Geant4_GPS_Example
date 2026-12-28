@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>test34: GPS example</title>
+<meta name="description" content="Two sources fired in the same event">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Outfit:wght@600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="example">
+<details id="side"><summary>All examples</summary><nav><h2>Point and plane sources</h2><ul><li><a href="ex1.html"><span>test01</span> Point source, isotropic radiation, monoenergetic</a></li><li><a href="ex2.html"><span>test02</span> Square plane source, cosine-law radiation, linear energy</a></li><li><a href="ex3.html"><span>test03</span> Rectangular plane source, isotropic radiation, power-law energy</a></li><li><a href="ex4.html"><span>test04</span> Circular plane source, cosine-law radiation, exponential energy</a></li><li><a href="ex5.html"><span>test05</span> Elliptical plane source, isotropic radiation, bremsstrahlung energy</a></li></ul><h2>Surface sources</h2><ul><li><a href="ex6.html"><span>test06</span> Spherical surface source, isotropic radiation, black-body energy</a></li><li><a href="ex7.html"><span>test07</span> Cylindrical surface source, cosine-law radiation, cosmic diffuse energy</a></li><li><a href="ex8.html"><span>test08</span> Ellipsoidal surface source, isotropic radiation, linear energy</a></li><li><a href="ex9.html"><span>test09</span> Parallelepiped surface source, isotropic radiation, linear energy</a></li></ul><h2>Volume sources</h2><ul><li><a href="ex10.html"><span>test10</span> Spherical volume source, isotropic radiation, linear energy</a></li><li><a href="ex11.html"><span>test11</span> Cylindrical volume source, isotropic radiation, power-law energy</a></li><li><a href="ex12.html"><span>test12</span> Ellipsoidal volume source, isotropic radiation, power-law energy</a></li><li><a href="ex13.html"><span>test13</span> Parallelepiped volume source, cosine-law radiation, exponential energy</a></li></ul><h2>Rotated and confined sources</h2><ul><li><a href="ex14.html"><span>test14</span> Rotated circular plane source, isotropic radiation, exponential energy</a></li><li><a href="ex15.html"><span>test15</span> Rotated cylindrical surface source, isotropic radiation, bremsstrahlung energy</a></li><li><a href="ex16.html"><span>test16</span> Rotated parallelepiped volume source, isotropic radiation, bremsstrahlung energy</a></li><li><a href="ex17.html"><span>test17</span> Confined spherical volume source, isotropic radiation, exponential energy</a></li></ul><h2>User-defined energy spectra</h2><ul><li><a href="ex18.html"><span>test18</span> Square plane source, cosine-law radiation, user-defined energy histogram</a></li><li><a href="ex19.html"><span>test19</span> Square plane source, cosine-law radiation, point-wise energy spectrum with linear interpolation</a></li><li><a href="ex20.html"><span>test20</span> Square plane source, cosine-law radiation, point-wise energy spectrum with logarithmic interpolation</a></li><li><a href="ex21.html"><span>test21</span> Square plane source, cosine-law radiation, point-wise energy spectrum with exponential interpolation</a></li><li><a href="ex22.html"><span>test22</span> Square plane source, cosine-law radiation, point-wise energy spectrum with spline interpolation</a></li></ul><h2>Biasing and user-defined distributions</h2><ul><li><a href="ex23.html"><span>test23</span> Square plane source with x and y biasing, user-defined theta and phi, user-defined energy per nucleon</a></li><li><a href="ex24.html"><span>test24</span> Spherical volume source with z biasing, isotropic radiation with theta and phi biasing, integral point-wise energy spectrum</a></li><li><a href="ex25.html"><span>test25</span> Spherical volume source, isotropic radiation with theta and phi biasing, user-defined momentum histogram</a></li><li><a href="ex26.html"><span>test26</span> Square plane source, cosine-law radiation with theta and phi limits, linear energy with biasing</a></li><li><a href="ex27.html"><span>test27</span> Square plane source, user-defined theta, point-wise momentum spectrum with linear interpolation</a></li></ul><h2>Ions, beams and combined sources</h2><ul><li><a href="ex28.html"><span>test28</span> Ion source (He-3), square plane, isotropic radiation, monoenergetic</a></li><li><a href="ex29.html"><span>test29</span> Annular plane source, cosine-law radiation, exponential energy</a></li><li><a href="ex30.html"><span>test30</span> Rotated 1D beam, Gaussian beam energy</a></li><li><a href="ex31.html"><span>test31</span> Two beams with relative intensities</a></li><li><a href="ex32.html"><span>test32</span> Spherical surface source with biased position, isotropic radiation with theta and phi biasing</a></li><li><a href="ex33.html"><span>test33</span> Beam focused on a point</a></li><li><a href="ex34.html" aria-current="page"><span>test34</span> Two sources fired in the same event</a></li></ul><h2>Biased and file-based spectra</h2><ul><li><a href="ex35.html"><span>test35</span> Biased sampling of a power-law spectrum</a></li><li><a href="ex36.html"><span>test36</span> Biased sampling of a point-wise spectrum</a></li><li><a href="ex37.html"><span>test37</span> Biased sampling of an exponential spectrum</a></li><li><a href="ex38.html"><span>test38</span> Point-wise energy spectrum read from the file spectrum.dat</a></li></ul></nav></details><div id="page">
+<header><p><a href="index.html">Geant4 General Particle Source examples</a></p>
+<h1>test34: two sources fired in the same event</h1>
+<h3>Source 1</h3><dl><div><dt>Particle</dt><dd>proton</dd></div><div><dt>Position</dt><dd>Plane, circle</dd></div><div><dt>Direction</dt><dd>Cosine law</dd></div><div><dt>Energy</dt><dd>Gaussian</dd></div></dl><h3>Source 2</h3><dl><div><dt>Particle</dt><dd>gamma</dd></div><div><dt>Position</dt><dd>Plane, square</dd></div><div><dt>Direction</dt><dd>Fixed, 0 0 -1</dd></div><div><dt>Energy</dt><dd>Mono, 1 MeV</dd></div></dl></header>
+<main>
+<div class="cols"><section class="macro"><h2>GPS commands</h2><div class="code"><button type="button" class="copy">Copy</button><pre><i># Source  1</i>
+<b>/gps/particle</b> proton
+<i>#</i>
+<i># the incident surface is a disc in the y-z plane at -10 cm</i>
+<b>/gps/pos/type</b> Plane
+<b>/gps/pos/rot1</b> 0 1 0
+<b>/gps/pos/rot2</b> 0 0 1
+<b>/gps/pos/shape</b> Circle
+<b>/gps/pos/centre</b> -10. 0. 0. cm
+<b>/gps/pos/radius</b> 10. cm
+<i>#</i>
+<i># angular distribution</i>
+<b>/gps/ang/type</b> cos
+<i>#</i>
+<i># the proton energy is in gaussian profile centered at 2.5 MeV</i>
+<b>/gps/ene/type</b> Gauss
+<b>/gps/ene/mono</b> 2.5 MeV
+<b>/gps/ene/sigma</b> 0.5 MeV
+<i>#</i>
+<i>#</i>
+<i># source #2</i>
+<b>/gps/source/add</b> 1
+<i>#</i>
+<i># this is gamma source</i>
+<b>/gps/particle</b> gamma
+<i>#</i>
+<i># the incident surface is a square in the x-y plane at 10 cm</i>
+<b>/gps/pos/type</b> Plane
+<b>/gps/pos/centre</b> 0. 0. 10. cm
+<b>/gps/pos/shape</b> Square
+<b>/gps/pos/halfx</b> 2 cm
+<b>/gps/pos/halfy</b> 2 cm
+<i>#</i>
+<i># normal incident</i>
+<b>/gps/direction</b> 0 0 -1
+<i>#</i>
+<i># mono energy</i>
+<b>/gps/energy</b> 1 MeV
+<i>#</i>
+<i># both guns will be fired at the same time</i>
+<b>/gps/source/multiplevertex</b> true</pre></div>
+<p class="links"><a href="macros/test34.mac" download>Download test34.mac</a></p>
+<details class="full"><summary>Full macro</summary><div class="code"><pre><i># test34 : two simultaneous sources in one generator</i>
+<i>#</i>
+<b>/run/initialize</b> 
+<i>#</i>
+<i># Source  1</i>
+<b>/gps/particle</b> proton
+<i>#</i>
+<i># the incident surface is a disc in the y-z plane at -10 cm</i>
+<b>/gps/pos/type</b> Plane
+<b>/gps/pos/rot1</b> 0 1 0
+<b>/gps/pos/rot2</b> 0 0 1
+<b>/gps/pos/shape</b> Circle
+<b>/gps/pos/centre</b> -10. 0. 0. cm
+<b>/gps/pos/radius</b> 10. cm
+<i>#</i>
+<i># angular distribution</i>
+<b>/gps/ang/type</b> cos
+<i>#</i>
+<i># the proton energy is in gaussian profile centered at 2.5 MeV</i>
+<b>/gps/ene/type</b> Gauss
+<b>/gps/ene/mono</b> 2.5 MeV
+<b>/gps/ene/sigma</b> 0.5 MeV
+<i>#</i>
+<i>#</i>
+<i># source #2</i>
+<b>/gps/source/add</b> 1
+<i>#</i>
+<i># this is gamma source</i>
+<b>/gps/particle</b> gamma
+<i>#</i>
+<i># the incident surface is a square in the x-y plane at 10 cm</i>
+<b>/gps/pos/type</b> Plane
+<b>/gps/pos/centre</b> 0. 0. 10. cm
+<b>/gps/pos/shape</b> Square
+<b>/gps/pos/halfx</b> 2 cm
+<b>/gps/pos/halfy</b> 2 cm
+<i>#</i>
+<i># normal incident</i>
+<b>/gps/direction</b> 0 0 -1
+<i>#</i>
+<i># mono energy</i>
+<b>/gps/energy</b> 1 MeV
+<i>#</i>
+<i># both guns will be fired at the same time</i>
+<b>/gps/source/multiplevertex</b> true
+<i>#</i>
+<i>#</i>
+<i># commands below are independent of gps</i>
+<i>#</i>
+<i>#</i>
+<b>/analysis/setFileName</b> test34
+<b>/analysis/h1/set</b> 1 100 0 5 MeV
+<b>/analysis/h2/set</b> 1 100 -10 10 cm none linear 100 -10 10 cm none linear <i>#x-y</i>
+<b>/analysis/h2/set</b> 2 100 -10 10 cm none linear 100 -10 10 cm none linear <i>#y-z</i>
+<b>/analysis/h2/set</b> 3 100 -10 10 cm none linear 100 -10 10 cm none linear <i>#z-x</i>
+<b>/analysis/h2/set</b> 5 120 0 360 deg none linear 60 60 120 deg none linear
+<i>#</i>
+<i>##/control/execute vis.mac</i>
+<i>##/tracking/verbose 1</i>
+<i>#</i>
+<b>/run/printProgress</b> 10000
+<i>#</i>
+<b>/run/beamOn</b> 100000</pre></div></details></section>
+<section class="plots"><h2>Resulting distribution plots</h2><p class="note">Each event has two primaries, one from each source, so the plots hold 200,000 entries. Some axes are wider than in the macro, because the gamma source at z = 10 cm sits exactly on the edge of its range.</p><div class="grid"><figure><a href="plots/test34_h11.png"><img src="plots/test34_h11.png" alt="test34, Energy spectrum" width="1000" height="760"></a><figcaption>Energy spectrum</figcaption></figure><figure><a href="plots/test34_h21.png"><img src="plots/test34_h21.png" alt="test34, Position, x-y" width="1000" height="760"></a><figcaption>Position, x-y</figcaption></figure><figure><a href="plots/test34_h22.png"><img src="plots/test34_h22.png" alt="test34, Position, y-z" width="1000" height="760"></a><figcaption>Position, y-z</figcaption></figure><figure><a href="plots/test34_h23.png"><img src="plots/test34_h23.png" alt="test34, Position, z-x" width="1000" height="760"></a><figcaption>Position, z-x</figcaption></figure><figure><a href="plots/test34_h24.png"><img src="plots/test34_h24.png" alt="test34, Direction, cos θ against φ" width="1000" height="760" loading="lazy"></a><figcaption>Direction, cos θ against φ</figcaption></figure><figure><a href="plots/test34_h25.png"><img src="plots/test34_h25.png" alt="test34, Direction, θ against φ" width="1000" height="760" loading="lazy"></a><figcaption>Direction, θ against φ</figcaption></figure><figure><a href="plots/test34_h13.png"><img src="plots/test34_h13.png" alt="test34, Direction, cos θ" width="1000" height="760" loading="lazy"></a><figcaption>Direction, cos θ</figcaption></figure><figure><a href="plots/test34_h14.png"><img src="plots/test34_h14.png" alt="test34, Direction, φ" width="1000" height="760" loading="lazy"></a><figcaption>Direction, φ</figcaption></figure></div></section></div>
+<p class="step"><a href="ex33.html">Previous: test33</a><a href="ex35.html">Next: test35</a></p>
+</main>
+<footer><p>Macros from the Geant4 11.5.0 example <code>examples/extended/eventgenerator/exgps</code>. This product
+includes software developed by Members of the Geant4 Collaboration
+(<a href="https://cern.ch/geant4">cern.ch/geant4</a>), see the <a href="LICENSE-Geant4.txt">Geant4 Software License</a>.</p></footer></div>
+<script src="site.js"></script>
+</body>
+</html>
